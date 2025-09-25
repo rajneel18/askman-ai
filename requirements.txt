@@ -1,1 +1,10 @@
 man2text
+langchain
+langchain-community
+langchain-google-genai
+faiss-cpu
+python-dotenv
+tqdm
+sentence-transformers
+grpcio==1.67.1
+grpcio-status==1.67.1
