@@ -208,3 +208,13 @@ __marimo__/
 
 data/
 *faiss*
+# Environment variables - Contains secrets!
+.env
+
+# Generated database files and user data
+data/faiss_index/
+data/man-txt/
+
+# Python cache files
+__pycache__/
+*.pyc

@@ -3,7 +3,7 @@ import glob
 import pickle
 from pathlib import Path
 from typing import List, Dict, Optional, Tuple
-
+from models import get_embedding_model
 import numpy as np
 from sentence_transformers import SentenceTransformer
 from tqdm import tqdm
@@ -83,7 +83,7 @@ def create_vector_store(docs_path: str, db_path: str, model_name: str = DEFAULT_
 
     print(f"Found {len(docs)} files. Chunking and embedding...")
 
-    model = SentenceTransformer(model_name)
+    model = get_embedding_model()
     model.max_seq_length = 512  # safe default for many transformers
 
     chunks = []
@@ -149,7 +149,7 @@ def load_vector_store(db_path: str) -> Optional[LocalVectorStore]:
 
 def embed_query_local(query: str, model_name: str = DEFAULT_MODEL) -> List[float]:
     """Return a normalized embedding (numpy array) for the query using sentence-transformers."""
-    model = SentenceTransformer(model_name)
+    model = get_embedding_model()
     emb = model.encode([query], convert_to_numpy=True)[0].astype("float32")
     faiss.normalize_L2(emb.reshape(1, -1))
     return emb
